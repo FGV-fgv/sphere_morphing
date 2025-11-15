@@ -1,0 +1,6 @@
+<launch>
+  <node pkg="sphere_morph" type="mono_morph_sample" name="mono_morph_sample" output="screen">
+    <param name = "input_pathL" value="/home/nir-docker/shared_storage/public_dataset/input/solid_cam6_obj2/solid_cam6_obj2_60cm_camL.png"/>
+    <param name = "input_pathR" value="/home/nir-docker/shared_storage/public_dataset/input/solid_cam6_obj2/solid_cam6_obj2_60cm_camR.png"/>
+  </node>
+</launch>

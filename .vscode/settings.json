@@ -1,0 +1,14 @@
+{
+  "python.autoComplete.extraPaths": [
+    "/catkin_ws/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages"
+  ],
+  "python.analysis.extraPaths": [
+    "/catkin_ws/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages"
+  ],
+  "git.showCommitInput": true,
+  "git.useEditorAsCommitInput": false,
+  "editor.tabSize": 2,
+  "workbench.localHistory.enabled": true
+}

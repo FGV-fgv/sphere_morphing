@@ -1,0 +1,30 @@
+x-var1: &ROS_MASTER_URI
+  "ROS_MASTER_URI=http://adaptive_roscore:11311"
+
+services:  
+  morph:
+    image: sphere_morph:latest
+    container_name: adaptive_evaluation
+    tty: true
+    volumes: 
+      - ./catkin_ws:/home/nir-docker/catkin_ws
+      - ./shared_storage:/home/nir-docker/shared_storage
+    environment:
+      - *ROS_MASTER_URI
+      - ROS_HOSTNAME=adaptive_evaluation
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    command: bash -c "sleep 5s; source /opt/ros/noetic/setup.bash; source /home/nir-docker/catkin_ws/devel/setup.bash; roslaunch sphere_morph evaluation.launch mode:=adaptive cam6_flag:=true --wait; roslaunch sphere_morph evaluation.launch mode:=adaptive cam6_flag:=false --wait"
+
+  roscore:
+    image: ros:noetic
+    container_name: adaptive_roscore
+    tty: true
+    environment:
+      - *ROS_MASTER_URI
+      - ROS_HOSTNAME=adaptive_roscore
+    command: bash -c "source /opt/ros/noetic/setup.bash; roscore"

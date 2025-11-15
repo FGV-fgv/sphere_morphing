@@ -1,0 +1,25 @@
+services:
+  sphere_morph_ws:
+    image: sphere_morph:latest
+    container_name: sphere_morph_ws
+    tty: true
+    volumes:
+      - ../catkin_ws:/home/nir-docker/catkin_ws
+      - ../shared_storage:/home/nir-docker/shared_storage
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    ipc: host
+    privileged: true
+    environment:
+      - DISPLAY
+      - QT_X11_NO_MITSHM=1
+    ports:
+      - "127.0.0.1:12346:12346"
+      - "127.0.0.1:12350:12350"
+    extra_hosts:
+      - "git-server.local:192.168.2.9"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]

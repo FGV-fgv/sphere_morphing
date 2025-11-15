@@ -1,0 +1,46 @@
+<launch>
+  <arg name = "mode" default="component"/>
+  <arg name = "folder_path" default="/home/nir-docker/shared_storage/public_dataset/input"/>
+  <arg name = "output_folder_path" default="/home/nir-docker/shared_storage/output"/>
+  <arg name = "cam6_flag" default="true"/>
+  <arg name = "ratio" default="0.5"/>
+  <arg name = "output_num" default="1"/>
+  <arg name = "change_ratio_flag" default="false"/>
+
+  <group if="$(eval mode=='sphere')">
+    <node pkg="sphere_morph" type="sphere_all_rendering" name="sphere_all_rendering" output="screen">
+      <param name = "input_folder_path" value="$(arg folder_path)"/>
+    </node>
+  </group>
+
+  <group if="$(eval mode=='component')">
+    <node pkg="sphere_morph" type="component_test_data_generator" name="component_test_data_generator" output="screen">
+      <param name = "input_folder_path" value="$(arg folder_path)"/>
+      <param name = "output_folder_path" value="$(arg output_folder_path)"/>
+      <param name = "cam6_flag" value="$(arg cam6_flag)"/>
+      <param name = "output_num" value="$(arg output_num)"/>
+      <param name = "ratio" value="$(arg ratio)"/>
+      <param name = "change_ratio_flag" value="$(arg change_ratio_flag)"/>
+    </node>
+  </group>
+
+  <group if="$(eval mode=='adaptive')">
+    <node pkg="sphere_morph" type="adaptiveTrans_test_data_generator" name="adaptiveTrans_test_data_generator" output="screen">
+      <param name = "input_folder_path" value="$(arg folder_path)"/>
+      <param name = "output_folder_path" value="$(arg output_folder_path)"/>
+      <param name = "cam6_flag" value="$(arg cam6_flag)"/>
+      <param name = "output_num" value="$(arg output_num)"/>
+      <param name = "ratio" value="$(arg ratio)"/>
+    </node>
+  </group>
+
+  <group if="$(eval mode=='speed')">
+    <node pkg="sphere_morph" type="speed_test" name="speed_test" output="screen">
+      <param name = "input_folder_path" value="$(arg folder_path)"/>
+      <param name = "output_folder_path" value="$(arg output_folder_path)"/>
+      <param name = "cam6_flag" value="$(arg cam6_flag)"/>
+      <param name = "output_num" value="$(arg output_num)"/>
+      <param name = "ratio" value="$(arg ratio)"/>
+    </node>
+  </group>
+</launch>

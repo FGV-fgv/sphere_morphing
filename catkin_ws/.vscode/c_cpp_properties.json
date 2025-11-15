@@ -1,0 +1,39 @@
+{
+    "configurations": [
+        {
+            "browse": {
+                "databaseFilename": "${default}",
+                "limitSymbolsToIncludedHeaders": false
+            },
+            "includePath": [
+                "/home/nir-docker/catkin_ws/devel/include/**",
+                "/opt/ros/noetic/include/**",
+                "/opt/onnxruntime-linux-x64-gpu-1.21.1/include/**",
+                "/home/nir-docker/catkin_ws/src/sphere_morph/include/**",
+                "/usr/include/**",
+                "/usr/include/eigen3",
+                "/usr/local/include/opencv4/opencv2/**",
+                "/usr/local/include/opencv4",
+                "/usr/local/cuda-12/include/thrust/**",
+                "/home/nir-docker/shared_storage/cuda-efficient-features/modules/cuda_efficient_features/include",
+                "/home/nir-docker/shared_storage/viewMorphing",
+                "${workspaceFolder}/src/vision_opencv/cv_bridge/include",
+                "${workspaceFolder}/src/cuda_efficient_features/include",
+                "${workspaceFolder}/src/sphere_morph/include",
+                "${workspaceFolder}/src/nir_shared_lib/include",
+                "${workspaceFolder}/src/lightglue_onnx/include",
+                "/ros_vision_ws/src/vision_opencv/cv_bridge/include",
+                "/ros_vision_ws/src/image_common/image_transport/include",
+                "${workspaceFolder}/src/lightglue_onnx/include",
+                "/opt/onnxruntime-linux-x64-gpu-1.21.1/include",
+                "/usr/local/cuda/targets/x86_64-linux/include"
+            ],
+            "name": "ROS",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "gnu11",
+            "cppStandard": "c++14"
+        }
+    ],
+    "version": 4
+}

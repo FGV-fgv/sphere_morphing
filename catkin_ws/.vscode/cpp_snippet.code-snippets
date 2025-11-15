@@ -1,0 +1,64 @@
+{
+	"classTemplete": {
+		"scope": "cpp",
+    "prefix": "classTemplete",
+		"body": [
+				"#include <ros/ros.h>",
+				"",
+				"class $1",
+				"{",
+				"  public:",
+				"    $1();",
+				"    ~$1();",
+				"",
+				"  private:",
+				"};",
+				"",
+				"$1::$1()",
+				"{",
+				"",
+				"}",
+				"",
+				"$1::~$1()",
+				"{",
+				"",
+				"}",
+				"",
+				"int main(int argc, char **argv)",
+				"{",
+				"  ros::init(argc, argv, \"$2\");",
+				"  $1 $1;",
+				"  ros::waitForShutdown();",
+				"  return 0;",
+				"}"
+		],
+		"description": "ROS用のC++クラステンプレート"
+	},
+	"hppTemplete": {
+		"scope": "cpp",
+		"prefix": "hppTemplete",
+		"body": [
+				"#ifndef   $2_HPP",
+				"#define   $2_HPP",
+				"class $1",
+				"{",
+				"  public:",
+				"    $1();",
+				"    ~$1();",
+				"",
+				"  private:",
+				"};",
+				"",
+				"#endif // $2_HPP",
+		],
+		"description": "hppテンプレート"
+	},
+	"coutOK": {
+		"scope": "cpp",
+    "prefix": "coutOK",
+		"body": [
+				"std::cout << \"ok$1\" << std::endl;"
+		],
+		"description": "動作検証用cout"
+	}
+}

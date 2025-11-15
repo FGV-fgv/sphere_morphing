@@ -1,0 +1,34 @@
+// コンテナ上のVSCodeの設定
+{
+    // VSCode上で表示される名前
+    "name": "SPHERE_MORPH_WS",
+    // docker-composeファイルのパス
+    "dockerComposeFile": "./docker-compose.yml",
+    // docker-composeのサービス
+    "service": "sphere_morph_ws",
+    "remoteUser": "nir-docker",
+    // VSCodeのルートディレクトリ
+    "workspaceFolder": "/home/nir-docker/catkin_ws",
+    "customizations": {
+      "vscode": {
+        // 拡張機能リスト(拡張機能IDを指定)
+        "extensions": [
+            "MS-CEINTL.vscode-language-pack-ja",
+            "ms-iot.vscode-ros",
+            "Gerrnperl.outline-map",
+            "mosapride.zenkaku",
+            "Gruntfuggly.todo-tree",
+            "ms-python.debugpy",
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-vscode.cpptools",
+            "ms-vscode.cmake-tools",
+            "twxs.cmake",
+            "eamodio.gitlens",
+            "nvidia.nsight-vscode-edition",
+            "GitHub.copilot",
+            "GitHub.copilot-chat"
+        ]
+      }
+    }
+  }

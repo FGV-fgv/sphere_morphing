@@ -1,0 +1,9 @@
+<launch>
+  <node pkg="sphere_morph" type="out_circle_detector" name="out_circle_detector" output="screen">
+    <param name = "input_path" value="/home/nir-docker/shared_storage/calib_data/camera3.jpg"/>
+    <param name = "output_path" value="/home/nir-docker/shared_storage/calib_data/result.jpg"/>
+    <param name = "center_x" value="640"/>
+    <param name = "center_y" value="485"/>
+    <param name = "radius" value="570"/>
+  </node>
+</launch>

@@ -1,0 +1,26 @@
+<launch>
+  <arg name = "mode" default="default"/>
+  <arg name = "input_folder" default="/home/nir-docker/shared_storage/quality_evaluation_data/input"/>
+
+  <group if="$(eval mode=='left')">
+    <node pkg="sphere_morph" type="sphere_all_rendering" name="sphere_all_rendering" output="screen">
+      <param name = "input_folder_path" value="$(arg input_folder)"/>
+      <param name = "center_x" value="630"/>
+      <param name = "center_y" value="480"/>
+      <param name = "radius" value="570"/>
+      <param name = "output_name" value="narrow_sphereL_result"/>
+      <param name = "filter_name" value="_camL"/>
+    </node>
+  </group>
+
+  <group if="$(eval mode=='right')">
+    <node pkg="sphere_morph" type="sphere_all_rendering" name="sphere_all_rendering" output="screen">
+      <param name = "input_folder_path" value="$(arg input_folder)"/>
+      <param name = "center_x" value="645"/>
+      <param name = "center_y" value="460"/>
+      <param name = "radius" value="570"/>
+      <param name = "output_name" value="narrow_sphereR_result"/>
+      <param name = "filter_name" value="_camR"/>
+    </node>
+  </group>
+</launch>
