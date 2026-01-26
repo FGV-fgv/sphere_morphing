@@ -18,7 +18,7 @@ Evaluation results in this repository were generated using the following methods
 - **[Cross-Attention Renderer](https://github.com/yilundu/cross_attention_renderer)** (No explicit license specified)  
   Y. Du, C. Smith, A. Tewari and V. Sitzmann, "Learning to Render Novel Views from Wide-Baseline Stereo Pairs," 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), Vancouver, BC, Canada, 2023, pp. 4970-4980, doi: 10.1109/CVPR52729.2023.00481.
 
-### LightGlue-ONNX
+### LightGlue-ONNX (ONNX Models Only)
 
 The ONNX model files in this repository were converted using the [LightGlue-ONNX](https://github.com/fabio-sim/LightGlue-ONNX) project (Apache License 2.0).
 
